@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Bulb Control</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #101827, #26364d);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 25px;
+            text-align: center;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .bulb {
+            width: 160px;
+            height: 200px;
+            object-fit: contain;
+            margin: 15px auto 25px;
+            display: block;
+            transition: 0.3s ease;
+        }
+
+        .status {
+            font-size: 16px;
+            font-weight: bold;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .on-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .off-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #2563eb;
+            outline-offset: 4px;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 30px 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            button {
+                padding: 12px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Smart Bulb Control</h1>
+
+        <p class="subtitle">
+            Control your light with one click
+        </p>
+
+        <img src="pic_bulboff.gif" id="i"
+             class="bulb" alt="Light bulb switched off">
+
+        <p class="status" id="status">
+            Light is OFF
+        </p>
+
+        <div class="buttons">
+
+            <button class="on-btn" onclick="fun1()">
+                ON
+            </button>
+
+            <button class="off-btn" onclick="fun2()">
+                OFF
+            </button>
+
+        </div>
+
+        <footer>
+            Smart Lighting System | HTML CSS JavaScript
+        </footer>
+
+    </div>
+
+    <script>
+
+        function fun1() {
+            let i = document.getElementById("i");
+
+            i.src = "pic_bulbon.gif";
+            i.alt = "Light bulb switched on";
+
+            document.getElementById("status").innerText =
+                "Light is ON";
+        }
+
+        function fun2() {
+            let i = document.getElementById("i");
+
+            i.src = "pic_bulboff.gif";
+            i.alt = "Light bulb switched off";
+
+            document.getElementById("status").innerText =
+                "Light is OFF";
+        }
+
+    </script>
+
+</body>
+</html>
